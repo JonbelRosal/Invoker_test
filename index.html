@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoker Spell Casting Challenge</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    
+    <!-- Intro Screen -->
+<div id="intro-screen" class="screen active">
+  <div class="intro-content">
+    <h1>Hello, my name is <span class="highlight">Jonbel</span></h1>
+    <p>I built this Invoker Spell Challenge just for fun and to test my casting speed and accuracy!</p>
+    <p>eme~</p>
+    <button id="intro-start-btn">Proceed</button>
+  </div>
+</div>
+
+   <audio id="bg-music" src="./audio/bgmusic.mp3" loop></audio>
+   <audio id="keypress-sound" src="./audio/keypress.mp3"></audio>
+
+   <div id="feedback"></div>
+
+  <!-- ===== Background Image ===== -->
+  <div class="background"></div>
+
+  <div class="container">
+
+    <!-- ===== Start Screen ===== -->
+    <section id="start-screen" class="active">
+      <h1>Invoker Spell Casting Challenge</h1>
+      <p>Enter your name to begin:</p>
+      <input type="text" id="player-name" placeholder="Enter your name">
+      <button id="start-btn">Start Challenge</button>
+
+      <div class="guidelines">
+        <h2>How to Play</h2>
+        <ul>
+          <li>Cast 10 random spells.</li>
+          <li>Use Q, W, E (click or type) and press R to invoke.</li>
+          <li>You have 4 seconds for each spell.</li>
+        </ul>
+      </div>
+      <div class="spell-list">
+        <h2>Spell List</h2>
+        <img src="./image/spells.jpg" alt="Invoker Spells">
+      </div>
+    </section>
+
+    <!-- ===== Game Screen ===== -->
+    <section id="game-screen">
+      <div class="spell-area">
+        <h2 id="spell-name">Cast: ???</h2>
+        <img id="spell-image" src="" alt="Spell" class="spell-image">
+      </div>
+
+      <div class="orb-buttons">
+        <img src="./image/quast.jpg" id="orb-q" class="orb" alt="Q" onclick="playKeySound()">
+        <img src="./image/wex.jpg" id="orb-w" class="orb" alt="W" onclick="playKeySound()">
+        <img src="./image/exort.jpg" id="orb-e" class="orb" alt="E" onclick="playKeySound()">
+        <img src="./image/invoke.jpg" id="cast-btn" class="orb" alt="R" onclick="playKeySound()">
+      </div>
+
+      <div id="timer">4</div>
+    </section>
+
+    <!-- ===== Result Screen ===== -->
+    <section id="result-screen">
+      <h2>Challenge Complete!</h2>
+      <p id="result-text"></p>
+      <button id="restart-btn">Play Again</button>
+    </section>
+
+  </div>
+ 
+ <script>
+  const keySound = document.getElementById("keypress-sound");
+
+  function playKeySound() {
+  keySound.currentTime = 0; // restart the sound from the beginning
+  keySound.play().catch(err => console.log("Sound blocked:", err));
+  }
+   </script>
+
+  <script>
+  document.getElementById("start-btn").addEventListener("click", function() {
+  const bg = document.getElementById("bg-music");
+  bg.volume = 0.9; // softer background
+  bg.play().then(() => {
+    console.log("🎵 Background music started!");
+  }).catch(err => {
+    console.log("⚠️ Music autoplay blocked:", err);
+  });
+  });
+  </script>
+
+  <script>
+  function showFeedback(isCorrect) {
+  const feedback = document.getElementById("feedback");
+  feedback.textContent = isCorrect ? "✅ Correct!" : "❌ Wrong!";
+  feedback.style.color = isCorrect ? "lime" : "red";
+  feedback.style.opacity = 1;
+
+  setTimeout(() => {
+    feedback.style.opacity = 0;
+  }, 800);
+  }
+  </script>
+
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
